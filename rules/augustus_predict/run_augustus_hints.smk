@@ -158,7 +158,7 @@ rule run_augustus_hints:
         for scaffold_file in $GENOME_SPLIT_ABS/*.fa; do
             if [ -f "$scaffold_file" ]; then
                 # Get scaffold length from FASTA file (sum of all non-header lines)
-                SCAFFOLD_SIZE=$(grep -v "^>" "$scaffold_file" | tr -d '\\n' | wc -c)
+                SCAFFOLD_SIZE=$(awk '!/^>/ {n += length($0)} END {print n}' "$scaffold_file")
                 echo -e "$scaffold_file\\t$HINTS_ABS\\t1\\t$SCAFFOLD_SIZE" >> $AUG_LST
             fi
         done
